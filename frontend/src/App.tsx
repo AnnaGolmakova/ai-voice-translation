@@ -1,5 +1,6 @@
 import "./App.css";
 import { useSpeechRecognition } from "./hooks/useSpeechRecognition";
+import Indicator from "./components/Indicator/Indicator";
 
 function App() {
   const { isRecording, startRecognition, stopRecognition, error } =
@@ -21,6 +22,7 @@ function App() {
           <h1 className="title">Voice Translation</h1>
           <p>Press record button to start translation</p>
         </div>
+        <Indicator animated={isRecording} />
         {error && <p className="error">{error}</p>}
         <button className="button" onClick={toggleRecorder}>
           {isRecording ? "Stop" : "Record"}
