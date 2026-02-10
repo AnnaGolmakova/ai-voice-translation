@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-export const useSpeechRecognition = () => {
+export const useSpeechRecognition = (callback: (text: string) => void) => {
   const [isRecording, setIsRecording] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const recognitionRef = useRef<SpeechRecognition | null>(null);
@@ -23,6 +23,7 @@ export const useSpeechRecognition = () => {
 
     recognition.onresult = (event) => {
       const result = event.results[0][0].transcript;
+      callback(result);
       console.log(`Result received: ${result}.`);
     };
 

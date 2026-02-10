@@ -1,8 +1,9 @@
+import { getTranslation } from "./translation";
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { Server } from "socket.io";
 import type { Server as HTTPServer } from "node:http";
-import { getTranslation } from "./translation";
+import type { TranslationRequest } from "../../types/types";
 
 const app = new Hono();
 
@@ -30,10 +31,10 @@ const io = new Server(httpServer as HTTPServer, {
 io.on("connection", (socket) => {
   console.log("Client connected:", socket.id);
 
-  socket.on("request_translation", (data) => {
+  socket.on("request_translation", (data: TranslationRequest) => {
     console.log("Translation request", data);
     const translation = getTranslation(data.original);
 
-    socket.emit("translation", translation);
+    socket.emit("translation", { ...data, translation });
   });
 });
