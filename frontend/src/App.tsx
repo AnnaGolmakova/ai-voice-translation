@@ -1,8 +1,11 @@
 import "./App.css";
 import { useSpeechRecognition } from "./hooks/useSpeechRecognition";
+import { useWebSocket } from "./hooks/useWebSocket";
 import Indicator from "./components/Indicator/Indicator";
 
 function App() {
+  useWebSocket();
+
   const { isRecording, startRecognition, stopRecognition, error } =
     useSpeechRecognition();
 
