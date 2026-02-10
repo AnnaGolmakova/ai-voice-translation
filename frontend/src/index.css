@@ -4,7 +4,7 @@
     font-weight: 400;
 
     color: #213547;
-    background-color: #ffffff;
+    background: linear-gradient(90deg, #ebf4f5, #b5c6e0);
 
     font-synthesis: none;
     text-rendering: optimizeLegibility;
@@ -27,9 +27,4 @@ body {
     place-items: center;
     min-width: 320px;
     min-height: 100vh;
-}
-
-h1 {
-    font-size: 3.2em;
-    line-height: 1.1;
 }
