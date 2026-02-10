@@ -1,0 +1,24 @@
+{
+  "name": "ai-voice-translation",
+  "version": "1.0.0",
+  "description": "A real-time voice translation application with React frontend and Node.js backend",
+  "private": true,
+  "scripts": {
+    "install": "bun install && cd backend && bun install && cd ../frontend && bun install",
+    "dev": "concurrently \"bun run dev:backend\" \"bun run dev:frontend\"",
+    "dev:backend": "cd backend && bun run dev",
+    "dev:frontend": "cd frontend && bun run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "keywords": [
+    "voice-translation",
+    "real-time",
+    "websocket",
+    "react",
+    "typescript",
+    "speech-recognition"
+  ],
+  "author": "Anna Golmakova <ann.golmakova@gmail.com>"
+}
