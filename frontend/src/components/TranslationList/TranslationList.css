@@ -1,0 +1,30 @@
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    height: 100%;
+    overflow: scroll;
+}
+
+.entry {
+    display: grid;
+    grid-template-columns: min-content auto;
+    align-items: baseline;
+    padding: 16px;
+    gap: 8px 16px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.04);
+    margin: 0;
+}
+
+.label {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.4);
+}
+
+.translation {
+    font-size: 24px;
+    font-weight: 700;
+}

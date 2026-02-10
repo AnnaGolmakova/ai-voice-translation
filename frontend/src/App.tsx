@@ -5,6 +5,7 @@ import { useWebSocket } from "./hooks/useWebSocket";
 import { useTranslationStore } from "./store/useTranslationStore";
 import type { TranslationResponse } from "../../types/types";
 import Indicator from "./components/Indicator/Indicator";
+import TranslationList from "./components/TranslationList/TranslationList";
 
 function App() {
   const { list, addTranslationRequest, updateTranslation } =
@@ -41,7 +42,9 @@ function App() {
 
   return (
     <main className="container">
-      <div className="entries">{JSON.stringify(list)}</div>
+      <div className="entries">
+        <TranslationList />
+      </div>
       <div className="controls">
         <div className="description">
           <h1 className="title">Voice Translation</h1>
