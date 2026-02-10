@@ -1,18 +1,16 @@
 import "./App.css";
+import { useSpeechRecognition } from "./hooks/useSpeechRecognition";
 
 function App() {
-  const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
-  const recognition = new SpeechRecognition();
+  const { isRecording, startRecognition, stopRecognition, error } =
+    useSpeechRecognition();
 
-  recognition.continuous = false;
-  recognition.lang = "en-US";
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
-
-  recognition.onresult = (event) => {
-    const result = event.results[0][0].transcript;
-    console.log(`Result received: ${result}.`);
+  const toggleRecorder = () => {
+    if (!isRecording) {
+      startRecognition();
+    } else {
+      stopRecognition();
+    }
   };
 
   return (
@@ -23,13 +21,9 @@ function App() {
           <h1 className="title">Voice Translation</h1>
           <p>Press record button to start translation</p>
         </div>
-        <button
-          className="button"
-          onClick={() => {
-            recognition.start();
-          }}
-        >
-          Record
+        {error && <p className="error">{error}</p>}
+        <button className="button" onClick={toggleRecorder}>
+          {isRecording ? "Stop" : "Record"}
         </button>
       </div>
     </main>
